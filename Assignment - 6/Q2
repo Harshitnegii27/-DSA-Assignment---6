@@ -1,0 +1,28 @@
+ #include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Q {
+    int v;
+    struct Q *z;
+} Q;
+
+int main() {
+    int d[] = {20,100,40,80,60}, S = 5, J;
+    Q *F = malloc(sizeof(Q)), *X = F;
+    F->v = d[0];
+    for(J=1; J<S; J++) {
+        X->z = malloc(sizeof(Q));
+        X = X->z;
+        X->v = d[J];
+    }
+    X->z = F;
+    Q *Y = F;
+    printf("%d ", Y->v);
+    Y = Y->z;
+    while(Y != F) {
+        printf("%d ", Y->v);
+        Y = Y->z;
+    }
+    printf("%d\n", F->v);
+    return 0;
+}

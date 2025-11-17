@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct M {
+    int V;
+    struct M *A, *B;
+} M;
+
+typedef struct N {
+    int W;
+    struct N *C;
+} N;
+
+int main() {
+    int X[] = {7,15,29,101}, E=4, T;
+    M *F = malloc(sizeof(M)), *G = F;
+    F->V = X[0]; F->A = NULL;
+    for(T=1;T<E;T++) {
+        G->B = malloc(sizeof(M));
+        G->B->V = X[T];
+        G->B->A = G;
+        G = G->B;
+    }
+    G->B = NULL;
+    int D=0;
+    M *S = F;
+    while(S) {
+        D++;
+        S = S->B;
+    }
+    printf("%d ", D);
+
+    int Y[] = {9,11,13,15,17}, R=5, Q;
+    N *J = malloc(sizeof(N)), *K = J;
+    J->W = Y[0];
+    for(Q=1;Q<R;Q++) {
+        K->C = malloc(sizeof(N));
+        K = K->C;
+        K->W = Y[Q];
+    }
+    K->C = J;
+    int C=1;
+    N *P = J->C;
+    while(P != J) {
+        C++;
+        P = P->C;
+    }
+    printf("%d\n", C);
+    return 0;
+}

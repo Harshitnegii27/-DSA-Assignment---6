@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Z {
+    char Q;
+    struct Z *A,*B;
+} Z;
+
+int main() {
+    char T[] = {'r','a','c','e','c','a','r'};
+    int L = 7, U;
+    Z *H = malloc(sizeof(Z)), *S = H;
+    H->Q = T[0]; H->A = NULL;
+    for(U=1;U<L;U++) {
+        S->B = malloc(sizeof(Z));
+        S->B->Q = T[U];
+        S->B->A = S;
+        S = S->B;
+    }
+    S->B = NULL;
+    Z *X = H, *Y = S;
+    int F=1;
+    while(X!=Y && X->A!=Y) {
+        if(X->Q != Y->Q) { F=0; break; }
+        X=X->B; Y=Y->A;
+    }
+    if(F) printf("YES\n");
+    else printf("NO\n");
+    return 0;
+}

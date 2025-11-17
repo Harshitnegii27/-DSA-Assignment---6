@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct L {
+    int D;
+    struct L *E;
+} L;
+
+int main() {
+    int A[] = {2,4,6,8,10}, M = 5, J;
+    L *P = malloc(sizeof(L)), *Z = P;
+    P->D = A[0];
+    for(J=1;J<M;J++) {
+        Z->E = malloc(sizeof(L));
+        Z = Z->E;
+        Z->D = A[J];
+    }
+
+    L *X = P, *Y = P;
+    int F=0;
+    while(Y && Y->E) {
+        X = X->E;
+        Y = Y->E->E;
+        if(X==Y) { F=1; break; }
+    }
+    if(F) printf("CIRCLE\n");
+    else printf("NO CIRCLE\n");
+    return 0;
+}
